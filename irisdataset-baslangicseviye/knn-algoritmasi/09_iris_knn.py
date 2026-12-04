@@ -39,15 +39,30 @@ for k in range(1, 21):
     k_degerleri.append(k)
     basari_oranlari.append(basari)
 
+    # Her K değeri için başarı oranını yazdır
     print("K değeri:", k, "Başarı:", round(basari, 2))
 
+# En yüksek başarı oranını bul
+en_yuksek_basari = max(basari_oranlari)
+
+# En yüksek başarıyı veren ilk K değerini bul
+en_iyi_k = k_degerleri[basari_oranlari.index(en_yuksek_basari)]
+
+print("En iyi K değeri:", en_iyi_k)
+print("En yüksek başarı oranı:", round(en_yuksek_basari, 2))
+
 # Doğruluk grafiğini çiz
+plt.figure(figsize=(12, 6))
+
 plt.plot(k_degerleri, basari_oranlari, marker="o")
 
 # Grafik başlığı ve eksen isimleri
 plt.title("KNN - K Değerine Göre Model Başarısı")
 plt.xlabel("K Değeri")
 plt.ylabel("Accuracy (Doğruluk)")
+
+# X ekseninde sadece tam sayıları göster
+plt.xticks(range(1, 21))
 
 # Y eksenini 0 ile 1 arasında sınırla
 plt.ylim(0, 1.05)

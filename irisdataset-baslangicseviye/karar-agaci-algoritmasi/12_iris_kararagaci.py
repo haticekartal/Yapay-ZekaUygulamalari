@@ -14,7 +14,7 @@ y = iris.target
 
 # Karar ağacı modelini oluşturalım
 # max_depth=3: Ağacın maksimum derinliğini 3 olarak belirler
-model = DecisionTreeClassifier(max_depth=3)
+model = DecisionTreeClassifier(max_depth=7)
 
 # Modeli eğitim verileriyle eğitelim
 model.fit(X, y)
